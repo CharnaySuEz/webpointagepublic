@@ -19,7 +19,7 @@ const collaborateursParSite = {
             prenom: "David",
             matricule: 65106,
             mail: "david.desmolles@suez.com",
-            typehoraire: "standard"
+            typehoraire: "pause45"
         },
         "Didier": {
             nom: "Dragot",
