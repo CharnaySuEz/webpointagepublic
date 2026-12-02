@@ -480,6 +480,71 @@ function generateAndSendJSON(button) {
 
 }
 
+function afficherPageConfirmation() {
+
+    const semaine = document.getElementById("semaine").value;
+    const annee = document.getElementById("annee").value;
+    const nom = document.getElementById("nom").value;
+    const site = document.getElementById("site").value;
+    const totalHeures = document.getElementById("weekTotalHours").textContent;
+
+    document.body.innerHTML = `
+        <div class="container py-5">
+
+            <div class="card shadow-lg border-success">
+
+                <div class="card-body text-center">
+
+                    <h1 class="text-success mb-4">
+                        ✅ Feuille transmise
+                    </h1>
+
+                    <p class="lead">
+                        Votre feuille de pointage a été transmise avec succès.
+                    </p>
+
+                    <hr>
+
+                    <div class="row text-start mt-4">
+
+                        <div class="col-md-6">
+                            <strong>Collaborateur :</strong> ${nom}
+                        </div>
+
+                        <div class="col-md-6">
+                            <strong>Site :</strong> ${site}
+                        </div>
+
+                        <div class="col-md-6 mt-2">
+                            <strong>Semaine :</strong> ${semaine}
+                        </div>
+
+                        <div class="col-md-6 mt-2">
+                            <strong>Année :</strong> ${annee}
+                        </div>
+
+                        <div class="col-md-12 mt-2">
+                            <strong>Total heures :</strong> ${totalHeures}
+                        </div>
+
+                    </div>
+
+                    <div class="mt-4">
+                        <button
+                            class="btn btn-primary"
+                            onclick="location.reload();">
+                            🔄 Saisir une nouvelle feuille
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    `;
+}
+
 
 /* =========================================================
    POWER AUTOMATE
@@ -541,9 +606,7 @@ async function envoyerVersPowerAutomate(data) {
         );
 
 
-        alert(
-            "Votre feuille a été transmise avec succès."
-        );
+        afficherPageConfirmation();
 
     }
 
